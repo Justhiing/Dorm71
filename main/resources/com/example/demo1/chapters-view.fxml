@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane" prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo1.ChaptersController">
+   <children>
+      <!-- Dark Atmospheric Radial Gradient Background (Not Load_Game) -->
+      <AnchorPane style="-fx-background-color: radial-gradient(center 50% 30%, radius 85%, #101F36 0%, #05080E 100%);"
+                  AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+
+      <!-- Top Header Navigation Bar -->
+      <AnchorPane prefHeight="70.0" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="18.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <children>
+                  <Button fx:id="backButton" onAction="#onBackClicked" text="← BACK" />
+                  <VBox alignment="CENTER_LEFT" spacing="2.0">
+                     <children>
+                        <Label text="CHAPTER SELECTION"
+                               style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #E8F2FF;" />
+                        <Label text="Select an unlocked chapter or view storyline progression"
+                               style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 12.5px; -fx-text-fill: #8AB8EE;" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- Ending Points Status Box in Top-Right -->
+            <VBox alignment="CENTER_RIGHT" spacing="5.0" AnchorPane.bottomAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0"
+                  style="-fx-background-color: rgba(9, 18, 36, 0.85); -fx-background-radius: 6; -fx-border-color: #3A5A80; -fx-border-width: 1.5; -fx-border-radius: 6; -fx-padding: 6 14;">
+               <children>
+                  <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                     <children>
+                        <Label fx:id="truePointsLabel" text="True Ending: 0/100" textFill="#FFD700"
+                               style="-fx-font-family: 'Segoe UI'; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                        <ProgressBar fx:id="truePointsBar" prefHeight="10.0" prefWidth="130.0" progress="0.0"
+                                     style="-fx-accent: #FFD700; -fx-control-inner-background: rgba(20, 20, 30, 0.9);" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                     <children>
+                        <Label fx:id="goodPointsLabel" text="Good Ending: 0/100" textFill="#76D7EA"
+                               style="-fx-font-family: 'Segoe UI'; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                        <ProgressBar fx:id="goodPointsBar" prefHeight="10.0" prefWidth="130.0" progress="0.0"
+                                     style="-fx-accent: #38B6FF; -fx-control-inner-background: rgba(20, 20, 30, 0.9);" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+
+      <!-- Scrollable Chapters List Container -->
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                  style="-fx-background: transparent; -fx-background-color: transparent;"
+                  AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="100.0">
+         <content>
+            <VBox spacing="14.0" style="-fx-background-color: transparent;">
+               <padding>
+                  <Insets bottom="10.0" left="6.0" right="10.0" top="4.0" />
+               </padding>
+               <children>
+
+                  <!-- ═════════ CHAPTER 1 (UNLOCKED) ═════════ -->
+                  <HBox alignment="CENTER_LEFT" spacing="18.0"
+                        style="-fx-background-color: rgba(14, 28, 54, 0.92); -fx-background-radius: 8; -fx-border-color: #48BB78; -fx-border-width: 1.8; -fx-border-radius: 8; -fx-padding: 14 18; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 2);">
+                     <children>
+                        <!-- Chapter Thumbnail -->
+                        <ImageView fitHeight="95.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="false"
+                                   style="-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 6, 0, 0, 2);">
+                           <image>
+                              <Image url="@Dorm.jpg" />
+                           </image>
+                        </ImageView>
+
+                        <!-- Chapter Details -->
+                        <VBox alignment="CENTER_LEFT" spacing="5.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label text="CHAPTER 1 : THE OUTBREAK"
+                                           style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" />
+                                    <Label text="UNLOCKED"
+                                           style="-fx-background-color: #1C452C; -fx-text-fill: #68D391; -fx-font-family: 'Segoe UI'; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 3 9; -fx-background-radius: 4; -fx-border-color: #38A169; -fx-border-radius: 4; -fx-border-width: 1;" />
+                                 </children>
+                              </HBox>
+                              <Label text="Fritz, Riyana, and Eli get caught in rising tensions between the barangay hall and the cafe as a protest turns violent."
+                                     wrapText="true"
+                                     style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px; -fx-text-fill: #CBD5E0;" />
+                              <Label text="Choices affect True Ending points. Ends with hospital awakening."
+                                     style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 11.5px; -fx-text-fill: #90CDF4; -fx-font-style: italic;" />
+                           </children>
+                        </VBox>
+
+                        <!-- Action Button -->
+                        <Button fx:id="playChapter1Button" minWidth="160.0" onAction="#onPlayChapter1Clicked" text="▶  PLAY CHAPTER" />
+                     </children>
+                  </HBox>
+
+                  <!-- ═════════ CHAPTER 2 (LOCKED) ═════════ -->
+                  <HBox alignment="CENTER_LEFT" spacing="18.0"
+                        style="-fx-background-color: rgba(12, 20, 36, 0.70); -fx-background-radius: 8; -fx-border-color: #2D3E54; -fx-border-width: 1.2; -fx-border-radius: 8; -fx-padding: 14 18;">
+                     <children>
+                        <!-- Locked Thumbnail Box -->
+                        <StackPane maxWidth="150.0" minWidth="150.0" prefHeight="95.0" prefWidth="150.0"
+                                   style="-fx-background-color: rgba(6, 11, 20, 0.85); -fx-background-radius: 4; -fx-border-color: #2D3E54; -fx-border-width: 1; -fx-border-radius: 4;">
+                           <children>
+                              <Label text="🔒" style="-fx-font-size: 26px; -fx-opacity: 0.65;" />
+                           </children>
+                        </StackPane>
+
+                        <!-- Chapter Details -->
+                        <VBox alignment="CENTER_LEFT" spacing="5.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label text="CHAPTER 2 : THE AWAKENING"
+                                           style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #8598AD;" />
+                                    <Label text="LOCKED"
+                                           style="-fx-background-color: rgba(30, 41, 59, 0.8); -fx-text-fill: #7E90A6; -fx-font-family: 'Segoe UI'; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 3 9; -fx-background-radius: 4; -fx-border-color: #3E4E63; -fx-border-radius: 4; -fx-border-width: 1;" />
+                                 </children>
+                              </HBox>
+                              <Label text="&quot;Wake up. There's no time to waste when we don't have much of it.&quot; Eli wakes up in the hospital."
+                                     wrapText="true"
+                                     style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px; -fx-text-fill: #718096;" />
+                              <Label text="Locked — Coming Soon"
+                                     style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 11.5px; -fx-text-fill: #4A5568; -fx-font-style: italic;" />
+                           </children>
+                        </VBox>
+
+                        <!-- Locked Button -->
+                        <Button fx:id="lockedChapter2Button" minWidth="160.0" text="🔒 COMING SOON" />
+                     </children>
+                  </HBox>
+
+                  <!-- ═════════ CHAPTER 3 (LOCKED) ═════════ -->
+                  <HBox alignment="CENTER_LEFT" spacing="18.0"
+                        style="-fx-background-color: rgba(12, 20, 36, 0.70); -fx-background-radius: 8; -fx-border-color: #2D3E54; -fx-border-width: 1.2; -fx-border-radius: 8; -fx-padding: 14 18;">
+                     <children>
+                        <StackPane maxWidth="150.0" minWidth="150.0" prefHeight="95.0" prefWidth="150.0"
+                                   style="-fx-background-color: rgba(6, 11, 20, 0.85); -fx-background-radius: 4; -fx-border-color: #2D3E54; -fx-border-width: 1; -fx-border-radius: 4;">
+                           <children>
+                              <Label text="🔒" style="-fx-font-size: 26px; -fx-opacity: 0.65;" />
+                           </children>
+                        </StackPane>
+
+                        <VBox alignment="CENTER_LEFT" spacing="5.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label text="CHAPTER 3 : THE AFTERMATH"
+                                           style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #8598AD;" />
+                                    <Label text="LOCKED"
+                                           style="-fx-background-color: rgba(30, 41, 59, 0.8); -fx-text-fill: #7E90A6; -fx-font-family: 'Segoe UI'; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 3 9; -fx-background-radius: 4; -fx-border-color: #3E4E63; -fx-border-radius: 4; -fx-border-width: 1;" />
+                                 </children>
+                              </HBox>
+                              <Label text="The aftermath of the riot spreads across the district. Uncover what really happened at the barangay hall."
+                                     wrapText="true"
+                                     style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px; -fx-text-fill: #718096;" />
+                              <Label text="Locked — Coming Soon"
+                                     style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 11.5px; -fx-text-fill: #4A5568; -fx-font-style: italic;" />
+                           </children>
+                        </VBox>
+
+                        <Button fx:id="lockedChapter3Button" minWidth="160.0" text="🔒 COMING SOON" />
+                     </children>
+                  </HBox>
+
+                  <!-- ═════════ CHAPTER 4 (LOCKED) ═════════ -->
+                  <HBox alignment="CENTER_LEFT" spacing="18.0"
+                        style="-fx-background-color: rgba(12, 20, 36, 0.70); -fx-background-radius: 8; -fx-border-color: #2D3E54; -fx-border-width: 1.2; -fx-border-radius: 8; -fx-padding: 14 18;">
+                     <children>
+                        <StackPane maxWidth="150.0" minWidth="150.0" prefHeight="95.0" prefWidth="150.0"
+                                   style="-fx-background-color: rgba(6, 11, 20, 0.85); -fx-background-radius: 4; -fx-border-color: #2D3E54; -fx-border-width: 1; -fx-border-radius: 4;">
+                           <children>
+                              <Label text="🔒" style="-fx-font-size: 26px; -fx-opacity: 0.65;" />
+                           </children>
+                        </StackPane>
+
+                        <VBox alignment="CENTER_LEFT" spacing="5.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label text="CHAPTER 4 : SHADOWS &amp; SECRETS"
+                                           style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #8598AD;" />
+                                    <Label text="LOCKED"
+                                           style="-fx-background-color: rgba(30, 41, 59, 0.8); -fx-text-fill: #7E90A6; -fx-font-family: 'Segoe UI'; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 3 9; -fx-background-radius: 4; -fx-border-color: #3E4E63; -fx-border-radius: 4; -fx-border-width: 1;" />
+                                 </children>
+                              </HBox>
+                              <Label text="Critical choices that dictate your relationship with Riyana and Fritz as danger approaches the dorm."
+                                     wrapText="true"
+                                     style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px; -fx-text-fill: #718096;" />
+                              <Label text="Locked — Coming Soon"
+                                     style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 11.5px; -fx-text-fill: #4A5568; -fx-font-style: italic;" />
+                           </children>
+                        </VBox>
+
+                        <Button fx:id="lockedChapter4Button" minWidth="160.0" text="🔒 COMING SOON" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </children>
+</AnchorPane>
