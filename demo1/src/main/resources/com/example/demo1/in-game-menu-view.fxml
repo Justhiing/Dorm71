@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane" prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo1.InGameMenuController">
+   <children>
+      <!-- Dark Atmospheric Radial Gradient Background (Landscape format) -->
+      <AnchorPane style="-fx-background-color: radial-gradient(center 50% 45%, radius 80%, #152744 0%, #060B14 100%);"
+                  AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+
+      <!-- Center Modal Menu in Landscape Format (Widescreen 840 x 440) -->
+      <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <VBox maxWidth="840.0" prefWidth="840.0" spacing="16.0"
+                  style="-fx-background-color: rgba(9, 18, 36, 0.95); -fx-background-radius: 12; -fx-border-color: #3C5B82; -fx-border-width: 2; -fx-border-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.85), 30, 0, 0, 8);">
+               <padding>
+                  <Insets bottom="26.0" left="36.0" right="36.0" top="24.0" />
+               </padding>
+               <children>
+
+                  <!-- Top Header Bar (Landscape) -->
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Label text="GAME MENU"
+                               style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #E8F2FF; -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.8), 2, 0, 0, 1);" />
+                        <Label text="•" style="-fx-text-fill: #3C5B82; -fx-font-size: 18px;" />
+                        <Label text="PAUSED"
+                               style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #8AB8EE; -fx-background-color: rgba(30, 50, 80, 0.5); -fx-padding: 3 8; -fx-background-radius: 4;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="Press ESC to Resume"
+                               style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 12px; -fx-text-fill: #6E88A8;" />
+                     </children>
+                  </HBox>
+
+                  <!-- Divider Line -->
+                  <AnchorPane maxHeight="1.0" minHeight="1.0" prefHeight="1.0" style="-fx-background-color: #243B5A;" />
+
+                  <!-- Main Landscape 2-Column Body -->
+                  <HBox alignment="CENTER" spacing="28.0">
+                     <children>
+
+                        <!-- LEFT COLUMN: Scene Info & Story Points Status -->
+                        <VBox prefWidth="360.0" spacing="14.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <!-- Current Location Box -->
+                              <VBox spacing="4.0"
+                                    style="-fx-background-color: rgba(14, 25, 48, 0.7); -fx-background-radius: 8; -fx-border-color: #2D4466; -fx-border-width: 1; -fx-border-radius: 8; -fx-padding: 12 16;">
+                                 <children>
+                                    <Label text="CURRENT LOCATION"
+                                           style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-fill: #7E9DC2;" />
+                                    <Label fx:id="locationLabel" text="Dorm (Fritz &amp; Riyana)" wrapText="true"
+                                           style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Route Progress & Ending Points -->
+                              <VBox spacing="10.0"
+                                    style="-fx-background-color: rgba(14, 25, 48, 0.7); -fx-background-radius: 8; -fx-border-color: #2D4466; -fx-border-width: 1; -fx-border-radius: 8; -fx-padding: 12 16;">
+                                 <children>
+                                    <Label text="ROUTE PROGRESSION"
+                                           style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-fill: #7E9DC2;" />
+
+                                    <!-- True Ending -->
+                                    <VBox spacing="3.0">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT">
+                                             <children>
+                                                <Label text="True Ending Route" style="-fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-text-fill: #FFD700; -fx-font-weight: bold;" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="truePointsLabel" text="0/100" style="-fx-font-family: 'Segoe UI'; -fx-font-size: 11px; -fx-text-fill: #FFD700;" />
+                                             </children>
+                                          </HBox>
+                                          <ProgressBar fx:id="truePointsBar" maxWidth="Infinity" prefHeight="10.0" progress="0.0"
+                                                       style="-fx-accent: #FFD700; -fx-control-inner-background: rgba(20, 20, 30, 0.9);" />
+                                       </children>
+                                    </VBox>
+
+                                    <!-- Good Ending -->
+                                    <VBox spacing="3.0">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT">
+                                             <children>
+                                                <Label text="Good Ending Route" style="-fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-text-fill: #76D7EA; -fx-font-weight: bold;" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="goodPointsLabel" text="0/100" style="-fx-font-family: 'Segoe UI'; -fx-font-size: 11px; -fx-text-fill: #76D7EA;" />
+                                             </children>
+                                          </HBox>
+                                          <ProgressBar fx:id="goodPointsBar" maxWidth="Infinity" prefHeight="10.0" progress="0.0"
+                                                       style="-fx-accent: #38B6FF; -fx-control-inner-background: rgba(20, 20, 30, 0.9);" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+
+                              <!-- Save Status Feedback Label -->
+                              <HBox alignment="CENTER_LEFT" prefHeight="26.0">
+                                 <children>
+                                    <Label fx:id="saveStatusLabel" text=""
+                                           style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #68D391;" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+
+                        <!-- Vertical Divider -->
+                        <AnchorPane maxWidth="1.0" minWidth="1.0" prefWidth="1.0" style="-fx-background-color: #243B5A;" />
+
+                        <!-- RIGHT COLUMN: Action Buttons -->
+                        <VBox prefWidth="350.0" spacing="10.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button fx:id="resumeButton" maxWidth="Infinity" onAction="#onResumeClicked" text="▶   RESUME GAME" />
+                              <Button fx:id="saveButton" maxWidth="Infinity" onAction="#onSaveClicked" text="💾   SAVE PROGRESS" />
+                              <Button fx:id="loadButton" maxWidth="Infinity" onAction="#onLoadClicked" text="📂   LOAD GAME" />
+                              <Button fx:id="chaptersButton" maxWidth="Infinity" onAction="#onChaptersClicked" text="📖   CHAPTERS" />
+                              <Button fx:id="titleButton" maxWidth="Infinity" onAction="#onTitleClicked" text="🏠   MAIN MENU" />
+                           </children>
+                        </VBox>
+
+                     </children>
+                  </HBox>
+
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+   </children>
+</AnchorPane>
